@@ -1,0 +1,8 @@
+backend/venv/
+backend/.env
+backend/*.pyc
+backend/__pycache__/
+
+.DS_Store
+Thumbs.db
+*.log
