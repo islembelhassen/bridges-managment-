@@ -36,15 +36,15 @@ import os
 
 # Add these lines at the top or in the main settings
 if os.name == 'nt':  # Windows
-    OSGEO4W =os.environ['PATH_TO_GDAL']  
+    OSGEO4W = config('PATH_TO_GDAL')
     if 'OSGEO4W_ROOT' not in os.environ:
         os.environ['OSGEO4W_ROOT'] = OSGEO4W
     os.environ['GDAL_DATA'] = os.path.join(OSGEO4W, 'share', 'gdal')
     os.environ['PROJ_LIB'] = os.path.join(OSGEO4W, 'share', 'proj')
     os.environ['PATH'] = OSGEO4W + r"\bin;" + os.environ['PATH']
     
-    GDAL_LIBRARY_PATH = os.environ['PATH_TO_GDAL_DLL'] 
-    GEOS_LIBRARY_PATH = os.environ['PATH_TO_GEOS'] 
+    GDAL_LIBRARY_PATH = config('PATH_TO_GDAL_DLL') 
+    GEOS_LIBRARY_PATH = config('PATH_TO_GEOS') 
 
 
 # Application definition
@@ -56,6 +56,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django.contrib.gis',
     'rest_framework',
     'corsheaders',
     'bridges',
@@ -103,6 +104,9 @@ DATABASES = {
         'PASSWORD': config('USER_PASSWORD'),
         'HOST': 'localhost',
         'PORT': '5432',
+        'TEST': {
+            'NAME': 'test_bridge_db',  
+        },
     }
 }
 

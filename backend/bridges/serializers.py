@@ -4,7 +4,7 @@ from .models import  Bridge
 class BridgeSerializer(serializers.ModelSerializer):
     class Meta:
         model = Bridge
-        fields = '__all__'
+        fields = ['bridge_id', 'name', 'location']
         extra_kwargs = {
-            'id': {'required': True, 'allow_blank': False}
+            'bridge_id': {'required': True, 'allow_blank': False}
         }

@@ -19,5 +19,5 @@ from django.urls import include, path
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('api/', include('bridges.urls')),
+    path('bridges/api/', include('bridges.urls')),
 ]
