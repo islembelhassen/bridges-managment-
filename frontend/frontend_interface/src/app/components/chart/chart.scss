@@ -1,0 +1,48 @@
+.chart-wrapper {
+  width: 100%;
+
+  .period-selector {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 12px;
+
+    button {
+      flex: 1;
+      padding: 5px 0;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      background: white;
+      color: #64748b;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+
+      &:hover {
+        background: #f1f5f9;
+      }
+
+      &.active {
+        background: #3b82f6;
+        color: white;
+        border-color: #3b82f6;
+        font-weight: 600;
+      }
+    }
+  }
+
+  .loading, .no-data {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 120px;
+    color: #94a3b8;
+    font-size: 12px;
+    background: #f8fafc;
+    border-radius: 8px;
+    border: 1px dashed #e2e8f0;
+  }
+
+  canvas {
+    width: 100% !important;
+  }
+}

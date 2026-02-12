@@ -1,0 +1,119 @@
+<div class="sidebar">
+
+  @if (!selectedStation && !selectedBridge) {
+    <div class="empty-state">
+      <div class="icon">🗺️</div>
+      <h3>Aucune sélection</h3>
+      <p>Cliquez sur une station ou un pont sur la carte pour afficher ses informations.</p>
+      <p class="hint">💡 Utilisez la barre de recherche pour trouver rapidement un élément.</p>
+    </div>
+  }
+
+  @if (selectedStation) {
+    <div class="station-header">
+      <h2>{{ selectedStation.libelle_station }}</h2>
+      <span class="badge"
+        [class.green]="selectedStation.en_service"
+        [class.red]="!selectedStation.en_service">
+        {{ selectedStation.en_service ? '✅ Opérationnelle' : '❌ Non-opérationnelle' }}
+      </span>
+    </div>
+
+    <div class="station-info">
+      <div class="info-row">
+        <span class="label">Code</span>
+        <span class="value">{{ selectedStation.code_station }}</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Cours d'eau</span>
+        <span class="value">{{ selectedStation.libelle_cours_eau || 'N/A' }}</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Commune</span>
+        <span class="value">{{ selectedStation.libelle_commune || 'N/A' }}</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Département</span>
+        <span class="value">{{ selectedStation.libelle_departement || 'N/A' }}</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Région</span>
+        <span class="value">{{ selectedStation.libelle_region || 'N/A' }}</span>
+      </div>
+    </div>
+
+    <div class="chart-section">
+      <h3>📈 Niveau d'eau</h3>
+      <app-chart [stationCode]="selectedStation.code_station"></app-chart>
+    </div>
+  }
+
+  <!-- PONT -->
+  @if (selectedBridge) {
+    <div class="station-header bridge">
+      @if (!editMode) {
+        <h2>🌉 {{ selectedBridge.name }}</h2>
+      } @else {
+        <h2>✏️ Édition du pont</h2>
+      }
+    </div>
+
+    @if (!editMode) {
+      <!-- Dans la section PONT - MODE LECTURE -->
+<div class="station-info">
+  <div class="info-row">
+    <span class="label">ID</span>
+    <span class="value">{{ selectedBridge.bridge_id }}</span>
+  </div>
+  <div class="info-row">
+    <span class="label">Nom</span>
+    <span class="value">{{ selectedBridge.name }}</span>
+  </div>
+  <div class="info-row">
+    <span class="label">Latitude</span>
+    <span class="value">{{ getCoordinates().lat }}</span>
+  </div>
+  <div class="info-row">
+    <span class="label">Longitude</span>
+    <span class="value">{{ getCoordinates().lng }}</span>
+  </div>
+
+  <div class="actions">
+      <button class="btn-edit" (click)="enableEdit()">✏️ Modifier</button>
+      <button class="btn-delete" (click)="deleteBridge()">🗑️ Supprimer</button>
+    </div>
+
+</div>
+
+    } @else {
+      <!-- MODE ÉDITION -->
+      <div class="edit-form">
+        <div class="form-group">
+          <label>ID du pont</label>
+          <input type="text" [(ngModel)]="editedBridge.bridge_id" disabled>
+        </div>
+
+        <div class="form-group">
+          <label>Nom du pont</label>
+          <input type="text" [(ngModel)]="editedBridge.name">
+        </div>
+
+        <div class="form-group">
+          <label>Latitude</label>
+          <input type="number" step="0.000001" [(ngModel)]="editedLat">
+        </div>
+
+        <div class="form-group">
+          <label>Longitude</label>
+          <input type="number" step="0.000001" [(ngModel)]="editedLng">
+        </div>
+
+        <div class="form-actions">
+          <button class="btn-save" (click)="saveBridge()">💾 Enregistrer</button>
+          <button class="btn-cancel" (click)="cancelEdit()">❌ Annuler</button>
+        </div>
+      </div>
+    }
+  }
+
+</div>

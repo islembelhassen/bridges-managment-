@@ -1,5 +1,59 @@
 # full stack project
 
+Full-stack application for managing bridges with Django REST API backend and Angular frontend.
+
+## Technologies
+Backend: Django + Django REST Framework
+Frontend: Angular + TypeScript
+Database: PostgreSQL
+Docker
+Tools: GitLab CI, pytest
+
+## Installation
+
+```bash
+git clone git@gitlab.com:eonsight-group/test-technique.git
+cd test-technique
+```
+
+
+
+## Project Structure
+
+```bash
+TEST-TECHNIQUE/
+│
+├── backend/                     
+│   │
+│   ├── backend_api/             
+│   │   ├── settings.py
+│   │   ├── urls.py
+│   │   ├── wsgi.py
+│   │   └── asgi.py
+│   │
+│   ├── bridges/                 
+│   │   ├── models.py
+│   │   ├── views.py
+│   │   ├── serializers.py
+│   │   ├── urls.py
+│   │   └── migrations/
+│   │
+│   ├── venv/                       
+│   ├── manage.py               
+│   └── requirements.txt         
+│
+├── frontend/                    
+│   │
+│   ├── frontend_interface/      
+│   │
+│   ├── package.json             
+│   └── package-lock.json        
+│
+├── utils/                       
+│
+├── .gitignore                   # Git ignored files
+└── README.md                    # Project documentation
+```
 
 ## Postgresql database
 to install Postgresql and configure the database go to utils directory and read the SETUP_DATABASE.md file
@@ -42,4 +96,23 @@ to install Postgresql and configure the database go to utils directory and read 
 ```bash
     python manage.py runserver
 ```
+
+
+## Frontend 
+
+### install dependeciens
+```bash
+    cd frontend
+
+    npm install leaflet
+    npm install @types/leaflet --save-dev
+    npm install chart.js
+```
+
+### Run the frontend server
+```bash
+    ng serve
+```
+
+
 

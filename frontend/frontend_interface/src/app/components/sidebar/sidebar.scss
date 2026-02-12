@@ -1,0 +1,196 @@
+.sidebar {
+  height: 100%;
+  background: #f8fafc;
+  overflow-y: auto;
+
+
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 32px;
+    text-align: center;
+    color: #64748b;
+
+    .icon {
+      font-size: 64px;
+      margin-bottom: 16px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    h3 {
+      font-size: 16px;
+      color: #1e293b;
+      margin: 0 0 8px 0;
+      font-weight: 600;
+    }
+
+    p {
+      font-size: 13px;
+      line-height: 1.6;
+      margin: 0 0 8px 0;
+      color: #64748b;
+    }
+
+    .hint {
+      color: #94a3b8;
+      font-style: italic;
+      font-size: 12px;
+    }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  
+  .station-header {
+    background: #1e293b;
+    color: white;
+    padding: 16px;
+
+    &.bridge { background: #f59e0b; }
+
+    h2 {
+      margin: 0 0 8px 0;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .badge {
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+
+      &.green { background: #22c55e; }
+      &.red { background: #ef4444; }
+    }
+  }
+
+  .station-info {
+    padding: 12px 16px;
+    border-bottom: 1px solid #e2e8f0;
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 12px;
+
+      &:last-child { border-bottom: none; }
+
+      .label { color: #64748b; font-weight: 500; }
+      .value {
+        color: #1e293b;
+        text-align: right;
+        max-width: 55%;
+        word-break: break-word;
+      }
+    }
+  }
+
+  .actions {
+    display: flex;
+    gap: 8px;
+    padding: 12px 16px;
+    border-bottom: 1px solid #e2e8f0;
+
+    button {
+      flex: 1;
+      padding: 8px;
+      border: none;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-edit {
+      background: #3b82f6;
+      color: white;
+      &:hover { background: #2563eb; }
+    }
+
+    .btn-delete {
+      background: #ef4444;
+      color: white;
+      &:hover { background: #dc2626; }
+    }
+  }
+
+  .edit-form {
+    padding: 16px;
+
+    .form-group {
+      margin-bottom: 12px;
+
+      label {
+        display: block;
+        font-size: 12px;
+        color: #64748b;
+        margin-bottom: 4px;
+        font-weight: 500;
+      }
+
+      input[type="text"],
+      input[type="number"] {
+        width: 100%;
+        padding: 6px 10px;
+        border: 1px solid #e2e8f0;
+        border-radius: 4px;
+        font-size: 13px;
+
+        &:focus {
+          outline: none;
+          border-color: #3b82f6;
+        }
+
+        &:disabled {
+          background: #f1f5f9;
+          color: #94a3b8;
+          cursor: not-allowed;
+        }
+      }
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+
+      button {
+        flex: 1;
+        padding: 8px;
+        border: none;
+        border-radius: 6px;
+        font-size: 12px;
+        cursor: pointer;
+      }
+
+      .btn-save {
+        background: #22c55e;
+        color: white;
+        &:hover { background: #16a34a; }
+      }
+
+      .btn-cancel {
+        background: #94a3b8;
+        color: white;
+        &:hover { background: #64748b; }
+      }
+    }
+  }
+
+  .chart-section {
+    padding: 12px 16px;
+
+    h3 {
+      font-size: 13px;
+      color: #1e293b;
+      margin: 0 0 10px 0;
+    }
+  }
+}

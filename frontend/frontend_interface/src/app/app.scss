@@ -1,0 +1,215 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+// NOTIFICATION
+.notification {
+  position: fixed;
+  top: 20px;  // sous la navbar
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3000;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  animation: slideDown 0.3s ease;
+  transition: opacity 0.3s ease;
+
+  &.success {
+    background: #22c55e;
+    color: white;
+  }
+
+  &.error {
+    background: #ef4444;
+    color: white;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -20px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+// NAVBAR
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #1e293b;
+  color: white;
+  padding: 0 24px;
+  height: 60px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+
+  .navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    .logo { font-size: 24px; }
+    .title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+  }
+
+  .navbar-links {
+    display: flex;
+    list-style: none;
+    gap: 8px;
+
+    li a {
+      color: #cbd5e1;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 14px;
+      transition: all 0.2s;
+
+      &:hover {
+        background: #334155;
+        color: white;
+      }
+    }
+  }
+
+  .btn-add {
+    background: #22c55e;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+
+    &:hover {
+      background: #16a34a;
+      transform: scale(1.05);
+    }
+  }
+}
+
+// LAYOUT
+.layout {
+  display: flex;
+  height: calc(100vh - 60px - 40px);
+  margin-top: 60px;
+  position: relative;
+
+  .hamburger {
+  position: fixed;
+  top: 73px;
+  left: 0px;
+  z-index: 1500;
+  border: none;
+  border-radius: 6px;
+  width: 36px;                         // 👈 un peu plus grand pour meilleure UX
+  height: 36px;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  
+  &.sidebar-open {
+    left: calc(25% - 24px);            
+    @media (min-width: 1400px) {
+      left: 387px;                     
+    }
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: -8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 3px;
+      height: 20px;
+      background: white;
+      border-radius: 2px;
+      opacity: 0.5;
+    }
+  }
+}
+
+  .sidebar-wrapper {
+    width: 25%;
+    min-width: 320px;
+    max-width: 400px;
+    background: #f8fafc;
+    border-right: 1px solid #e2e8f0;
+    overflow-y: auto;
+    animation: slideIn 0.3s ease;
+    z-index: 1000;
+  }
+
+  app-map {
+    flex: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+// FOOTER
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #1e293b;
+  color: #94a3b8;
+  padding: 0 24px;
+  height: 40px;
+  font-size: 12px;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+
+  a {
+    color: #38bdf8;
+    text-decoration: none;
+    margin-left: 16px;
+    &:hover { color: white; }
+  }
+}

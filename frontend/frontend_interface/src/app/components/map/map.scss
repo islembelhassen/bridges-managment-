@@ -1,0 +1,97 @@
+.map-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+}
+
+#map {
+  flex: 1;
+  height: calc(100vh - 60px - 45px);
+  width: 100%;
+  z-index: 1;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 56px 8px 56px;  
+  background: #0f172a;
+  color: white;
+  height: 45px;
+  overflow-x: auto;
+  flex-wrap: nowrap; 
+
+  button {
+    padding: 5px 12px;
+    background: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;                // 👈 un peu plus petit
+    white-space: nowrap;
+    transition: all 0.2s;
+
+    &::-webkit-scrollbar {
+    height: 4px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 4px;
+  }
+
+  button, app-search-bar {
+    flex-shrink: 0;                   // empêche la compression
+  }
+
+  button {
+    padding: 5px 12px;
+    background: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    white-space: nowrap;
+    transition: all 0.2s;
+
+    &:hover {
+      background: #2563eb;
+      transform: translateY(-1px);
+    }
+
+    &:focus {
+      outline: none;
+    }
+  }
+}
+
+
+  .btn-add-bridge {
+    background: #22c55e;            // 👈 vert pour se démarquer
+
+    &:hover {
+      background: #16a34a;
+    }
+  }
+
+  .legend {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    margin-left: auto;
+    flex-shrink: 0;
+
+    .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 2px solid white;
+    }
+  }
+}

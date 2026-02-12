@@ -1,0 +1,77 @@
+<!-- NOTIFICATION -->
+@if (notification) {
+  <div class="notification" [class.success]="notification.type === 'success'" [class.error]="notification.type === 'error'">
+    {{ notification.message }}
+  </div>
+}
+
+
+<nav class="navbar">
+  <div class="navbar-brand">
+    <span class="logo">🌊</span>
+    <span class="title">HydroMap</span>
+  </div>
+  <ul class="navbar-links">
+    <!-- FOR FUTUR FEATURES -->
+    <li><a href="#">Accueil</a></li>
+    <li><a href="#">Stations</a></li>
+    <li><a href="#">Ponts</a></li>
+    <li><a href="#">Statistiques</a></li>
+    <li><a href="#">À propos</a></li>
+  </ul>
+</nav>
+
+<!-- CONTENU PRINCIPAL -->
+<div class="layout">
+
+  <!-- Bouton Hamburger -->
+  <button class="hamburger"
+  [class.sidebar-open]="sidebarVisible"
+  (click)="toggleSidebar()">
+    ☰
+  </button>
+
+  <!-- SIDEBAR -->
+  @if (sidebarVisible) {
+    <div class="sidebar-wrapper">
+      @if (showAddBridge) {
+        <app-add-bridge
+          (bridgeCreated)="onBridgeUpdated('created')"
+          (cancel)="closeSidebar()">
+        </app-add-bridge>
+      } @else {
+        <app-sidebar
+          [selectedStation]="selectedStation"
+          [selectedBridge]="selectedBridge"
+          (closeSidebar)="closeSidebar()"
+          (bridgeUpdated)="onBridgeUpdated('updated')"
+          (bridgeDeleted)="onBridgeUpdated('deleted')"
+          (bridgeError)="onBridgeError('updated')">
+        </app-sidebar>
+      }
+    </div>
+  }
+
+  <!-- CARTE -->
+  <app-map
+    (stationSelected)="onStationSelected($event)"
+    (bridgeSelected)="onBridgeSelected($event)"
+    (addBridgeRequested)="openAddBridge()" 
+    (searchNotification)="showNotification($event.message, $event.type)"> 
+  >
+  </app-map>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-left">
+    © 2026 HydroMap — Données fournies par
+    <a href="https://hubeau.eaufrance.fr" target="_blank">Hub'Eau</a>
+  </div>
+  <div class="footer-right">
+    <a href="#">Mentions légales</a>
+    <a href="#">Contact</a>
+    <a href="#">API</a>
+  </div>
+</footer>

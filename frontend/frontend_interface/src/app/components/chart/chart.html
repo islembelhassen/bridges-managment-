@@ -1,0 +1,37 @@
+<div class="chart-wrapper">
+
+  <div class="period-selector">
+    <button
+      [class.active]="selectedPeriod === '7j'"
+      (click)="selectPeriod('7j')">
+      7 jours
+    </button>
+    <button
+      [class.active]="selectedPeriod === '1m'"
+      (click)="selectPeriod('1m')">
+      1 mois
+    </button>
+    <button
+      [class.active]="selectedPeriod === '1an'"
+      (click)="selectPeriod('1an')">
+      1 an
+    </button>
+  </div>
+
+  @if (isLoading) {
+    <div class="loading">
+      <span>⏳ Chargement...</span>
+    </div>
+  }
+
+  @if (!isLoading && noData) {
+    <div class="no-data">
+      <span>📭 Aucune donnée pour cette période</span>
+    </div>
+  }
+
+  @if (!isLoading && !noData) {
+    <canvas #waterChart></canvas>  <!-- 👈 #waterChart pas id="waterChart" -->
+  }
+
+</div>
